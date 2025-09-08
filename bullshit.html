@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How AI is Transforming Education — Animated Blog</title>
+  <meta name="description" content="An animated blogging website showing how AI is transforming education. Built with HTML, minimal CSS, vanilla JS, and Three.js for visuals." />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <style>
+    /* Minimal CSS for layout/typography only — all motion via JS/Three.js */
+    :root {
+      --bg: #0b0f1a;
+      --card: #121827;
+      --muted: #b6c2ff;
+      --text: #e6e9f5;
+      --accent: #7aa2ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 20% 0%, #182036 0%, var(--bg) 60%);
+      overflow-x: hidden;
+    }
+    canvas#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display:block; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(140%) blur(8px);
+      background: rgba(10,14,26,0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav {
+      max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 18px;
+    }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: var(--accent); }
+    .spacer { flex: 1; }
+    .nav a { color: var(--muted); text-decoration: none; font-weight: 600; opacity: .9; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 10px 14px; border-radius: 12px; color: var(--text); text-decoration: none;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(122,162,255,.12), rgba(122,162,255,.03));
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; padding: 40px 0 10px;
+    }
+    .hero h1 { font-size: clamp(28px, 4.5vw, 54px); line-height: 1.05; margin: 0 0 14px; }
+    .hero p { color: var(--muted); margin: 0 0 18px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
+    .stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 16px; border-radius: 14px; text-align: center; }
+    .stat .num { font-size: 22px; font-weight: 800; }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+
+    .section-title { margin: 60px 0 14px; font-size: clamp(22px, 3.2vw, 34px); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+      transform: translateZ(0); will-change: transform, opacity;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; }
+    .tag { font-size: 11px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); color: var(--muted); }
+
+    .footer { margin: 60px 0 40px; color: #b8c0e0; font-size: 13px; text-align: center; opacity: .8; }
+
+    @media (max-width: 900px){
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header>
+    <nav class="nav">
+      <div class="brand">AI<span>×</span>Edu Blog</div>
+      <a href="#posts">Posts</a>
+      <a href="#topics">Topics</a>
+      <a href="#about">About</a>
+      <div class="spacer"></div>
+      <a class="btn" id="themeToggle" href="#">Toggle Glow</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <h1>How AI is Transforming Education</h1>
+        <p>Friendly, practical reads for first-year B.Tech students—personalized learning, faster feedback, 24×7 support, and smarter classrooms. Animated by Three.js.</p>
+        <div class="cta">
+          <a class="btn" href="#posts">Explore Posts</a>
+          <a class="btn" href="#about">Why This Blog?</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num" id="statReaders">12.4k</div><div class="lbl">Readers</div></div>
+          <div class="stat"><div class="num" id="statPosts">24</div><div class="lbl">Posts</div></div>
+          <div class="stat"><div class="num" id="statMinutes">6–8 min</div><div class="lbl">Avg Read</div></div>
+        </div>
+      </div>
+      <div id="sceneNote">
+        <!-- Three.js canvas sits behind; this column is just spacing for hero illustration -->
+      </div>
+    </section>
+
+    <h2 class="section-title" id="posts">Latest Posts</h2>
+    <section class="grid" id="postGrid"></section>
+
+    <h2 class="section-title" id="topics">Popular Topics</h2>
+    <section class="grid" id="topicGrid"></section>
+
+    <h2 class="section-title" id="about">About This Blog</h2>
+    <section class="card">
+      <p>Built to help new engineering students use AI thoughtfully. We blend human guidance with AI tools, focusing on learning strategies, ethics, and project-ready skills. All motion on this site is driven by JavaScript and Three.js—no CSS keyframes.</p>
+    </section>
+
+    <div class="footer">© <span id="year"></span> AI×Edu Blog. Built with HTML, JS & Three.js.</div>
+  </main>
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    // ====== Content Data ======
+    const posts = [
+      {
+        title: "From Chalkboards to Chatbots",
+        desc: "A quick tour of how AI entered classrooms and what changed for students.",
+        tags: ["Foundations","History","Use-cases"]
+      },
+      {
+        title: "AI in the Classroom: Your New Study Buddy",
+        desc: "Make AI work for you without losing critical thinking.",
+        tags: ["Study Hacks","Tools","Mindset"]
+      },
+      {
+        title: "Personalized Learning That Actually Works",
+        desc: "Adaptive paths, spaced repetition, and mastery learning explained.",
+        tags: ["Personalization","Memory","Practice"]
+      },
+      {
+        title: "Faster Feedback, Better Grades",
+        desc: "From code review to instant quiz insights—feedback loops that help.",
+        tags: ["Assessment","Automation","Coding"]
+      },
+      {
+        title: "24×7 Learning Support",
+        desc: "AI tutors that don’t sleep: doubt resolution any time, anywhere.",
+        tags: ["Support","Chatbots","Apps"]
+      },
+      {
+        title: "Smart Classrooms & Analytics",
+        desc: "How instructors use data to tailor lectures and assignments.",
+        tags: ["Analytics","Teaching","Dashboards"]
+      },
+      {
+        title: "Ethics: Use AI Without Cheating",
+        desc: "Academic honesty, citation habits, and responsible prompts.",
+        tags: ["Ethics","Policies","Prompts"]
+      },
+      {
+        title: "Projects: Build with AI APIs",
+        desc: "Kickstart mini-projects using vision, NLP, and generative tools.",
+        tags: ["Projects","APIs","Careers"]
+      }
+    ];
+
+    const topics = [
+      {title:"Personalized Learning", desc:"Adaptive systems, spaced repetition, mastery."},
+      {title:"Assessment & Feedback", desc:"Auto-grading, code review, analytics."},
+      {title:"Study Tools", desc:"Summarizers, planners, citation helpers."},
+      {title:"Coding with AI", desc:"Copilots, linters, test generation."},
+      {title:"Ethics & Policy", desc:"Plagiarism, privacy, bias checks."},
+      {title:"Career Edge", desc:"Portfolios, internships, AI literacy."}
+    ];
+
+    // Mount cards
+    const postGrid = document.getElementById('postGrid');
+    const topicGrid = document.getElementById('topicGrid');
+
+    function cardHTML(item){
+      return `<article class="card">\n        <h3>${item.title}</h3>\n        <p>${item.desc}</p>\n        ${item.tags ? `<div class="tags">${item.tags.map(t=>`<span class=tag>${t}</span>`).join('')}</div>`: ''}\n      </article>`
+    }
+
+    postGrid.innerHTML = posts.map(cardHTML).join('');
+    topicGrid.innerHTML = topics.map(cardHTML).join('');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ====== Scroll-based JS animations (no CSS keyframes) ======
+    const cards = [...document.querySelectorAll('.card')];
+    function animateCards(){
+      const vh = window.innerHeight;
+      cards.forEach((el, i)=>{
+        const rect = el.getBoundingClientRect();
+        const mid = rect.top + rect.height/2;
+        const dist = Math.min(1, Math.max(0, 1 - Math.abs(mid - vh*0.6)/(vh*0.8)));
+        const scale = 0.96 + dist*0.06; // 0.96..1.02
+        const translateY = (1 - dist) * 24 * (i%2 ? 1 : -1);
+        el.style.transform = `translateY(${translateY}px) scale(${scale})`;
+        el.style.opacity = 0.45 + dist*0.55;
+      });
+      requestAnimationFrame(animateCards);
+    }
+    requestAnimationFrame(animateCards);
+
+    // ====== THREE.js Background Scene ======
+    const canvas = document.getElementById('bg');
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 2, 0.1, 200);
+    camera.position.set(0, 1.2, 6);
+
+    // Lights
+    const hemi = new THREE.HemisphereLight(0x88aaff, 0x0b0f1a, 0.9);
+    const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+    dir.position.set(-2, 3, 4);
+    scene.add(hemi, dir);
+
+    // Centerpiece: TorusKnot ("learning loop") + floating cubes ("books")
+    const mat = new THREE.MeshStandardMaterial({ color: 0x7aa2ff, metalness: 0.3, roughness: 0.25, emissive: 0x0a1540, emissiveIntensity: 0.6 });
+    const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1, 0.28, 180, 32), mat);
+    scene.add(knot);
+
+    const group = new THREE.Group();
+    const bookMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.8 });
+    for(let i=0;i<16;i++){
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.5, 0.07), bookMat);
+      b.position.set((Math.random()-0.5)*6, (Math.random()-0.5)*3, (Math.random()-0.5)*4);
+      b.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
+      group.add(b);
+    }
+    scene.add(group);
+
+    // Particle field ("knowledge space")
+    const count = 1500;
+    const positions = new Float32Array(count*3);
+    for(let i=0;i<count;i++){
+      positions[i*3+0] = (Math.random()-0.5)*18;
+      positions[i*3+1] = (Math.random()-0.5)*10;
+      positions[i*3+2] = (Math.random()-0.5)*14;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.02, color: 0x9fb6ff }));
+    scene.add(pts);
+
+    // Subtle post-like glow toggled via UI (adjust emissive intensity)
+    const toggle = document.getElementById('themeToggle');
+    let glowOn = true;
+    toggle.addEventListener('click', (e)=>{
+      e.preventDefault();
+      glowOn = !glowOn;
+      mat.emissiveIntensity = glowOn ? 0.6 : 0.15;
+      hemi.intensity = glowOn ? 0.9 : 0.5;
+      dir.intensity = glowOn ? 0.8 : 0.45;
+    });
+
+    // Mouse parallax
+    const mouse = {x:0, y:0};
+    window.addEventListener('mousemove', (e)=>{
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+    });
+
+    // Responsive resize
+    function resize(){
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Animate
+    let t = 0;
+    function animate(){
+      t += 0.01;
+      // Camera gentle drift with mouse
+      camera.position.x = Math.sin(t*0.2)*0.3 + mouse.x * 0.5;
+      camera.position.y = 1.2 + mouse.y * 0.3;
+      camera.lookAt(0,0,0);
+
+      // Knot + books motion
+      knot.rotation.x += 0.003;
+      knot.rotation.y += 0.005;
+      group.children.forEach((b, i)=>{
+        b.position.y += Math.sin(t + i)*0.004;
+        b.rotation.x += 0.002;
+        b.rotation.y -= 0.0015;
+      });
+
+      // Particle shimmer
+      pts.rotation.y += 0.0008;
+      pts.rotation.x += 0.0003;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Fun stat tickers (pure JS, no CSS animations)
+    const statReaders = document.getElementById('statReaders');
+    const statPosts = document.getElementById('statPosts');
+    const statMinutes = document.getElementById('statMinutes');
+
+    function tweenNumber(el, start, end, durMs){
+      const t0 = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - t0)/durMs);
+        const v = start + (end - start) * (1 - Math.pow(1-p, 3));
+        el.textContent = v.toLocaleString(undefined, {maximumFractionDigits:1}) + (el===statMinutes?" min":"");
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    setTimeout(()=>{
+      tweenNumber(statReaders, 9.2, 12.4, 1400);
+      tweenNumber(statPosts, 18, 24, 1200);
+      // minutes stays as label
+    }, 600);
+
+  </script>
+</body>
+</html>
